@@ -1,0 +1,12 @@
+streamlit
+transformers
+torch
+sentencepiece
+accelerate
+pandas
+streamlit
+transformers
+torch
+sentencepiece
+accelerate
+pandas
