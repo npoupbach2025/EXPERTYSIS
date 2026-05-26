@@ -2,7 +2,35 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import List
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
+RESULTS_DIR = PROJECT_ROOT / "results"
+
+
+def ensure_directories() -> None:
+    """Créer les dossiers de données et de résultats si nécessaire."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def load_json(path: str | Path):
+    """Lire un fichier JSON et retourner None s'il est absent."""
+    json_path = Path(path)
+    if not json_path.exists():
+        return None
+    return json.loads(json_path.read_text(encoding="utf-8"))
+
+
+def save_json(data, path: str | Path) -> None:
+    """Écrire un fichier JSON UTF-8 indenté."""
+    json_path = Path(path)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def clean_response(text: str) -> str:

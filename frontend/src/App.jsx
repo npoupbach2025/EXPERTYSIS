@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  BarChart3,
-  CheckCircle2,
-  ClipboardList,
-  Database,
-  Loader2,
-  MessageSquare,
-  RotateCcw,
-  Send,
-  Server,
-  ShieldCheck,
-  Star
-} from "lucide-react";
+import AlertTriangle from "lucide-react/dist/esm/icons/alert-triangle.js";
+import BarChart3 from "lucide-react/dist/esm/icons/bar-chart-3.js";
+import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.js";
+import ClipboardList from "lucide-react/dist/esm/icons/clipboard-list.js";
+import Database from "lucide-react/dist/esm/icons/database.js";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2.js";
+import MessageSquare from "lucide-react/dist/esm/icons/message-square.js";
+import RotateCcw from "lucide-react/dist/esm/icons/rotate-ccw.js";
+import Send from "lucide-react/dist/esm/icons/send.js";
+import Server from "lucide-react/dist/esm/icons/server.js";
+import ShieldCheck from "lucide-react/dist/esm/icons/shield-check.js";
+import Star from "lucide-react/dist/esm/icons/star.js";
 
 const RAW_API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 const API_BASE = RAW_API_BASE.endsWith("/api/v1") ? RAW_API_BASE : `${RAW_API_BASE.replace(/\/$/, "")}/api/v1`;
@@ -407,4 +405,3 @@ function App() {
 }
 
 export default App;
-
