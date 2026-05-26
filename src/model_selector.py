@@ -1,31 +1,3 @@
-from .utils import load_json
-
-
-def choose_best_model(results_path: str):
-    """Return (model_name, justification) chosen from results file.
-
-    If no valid results are found, default to google/flan-t5-small.
-    """
-    results = load_json(results_path)
-    if not results or "models" not in results:
-        return "google/flan-t5-small", "Aucun résultat: choix par défaut."
-
-    models = [m for m in results.get("models", []) if m.get("status") == "tested"]
-    if not models:
-        return "google/flan-t5-small", "Aucun modèle testé: choix par défaut."
-
-    best = max(models, key=lambda m: m.get("global_score", 0))
-    return best.get("name"), best.get("justification", "")
-
-
-def get_model_justification(model_name: str) -> str:
-    justifications = {
-        "distilgpt2": "Rapide mais réponses souvent génériques et peu adaptées aux consignes.",
-        "gpt2": "Génération correcte mais peu fiable pour du support client structuré.",
-        "google/flan-t5-small": "Bon compromis entre qualité, rapidité, coût et simplicité.",
-        "TinyLlama/TinyLlama-1.1B-Chat-v1.0": "Intéressant pour le dialogue mais plus lourd et plus lent sur certaines machines."
-    }
-    return justifications.get(model_name, "Justification générique: bon compromis qualité/rapidité.")
 from __future__ import annotations
 
 from pathlib import Path

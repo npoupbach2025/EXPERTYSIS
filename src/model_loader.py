@@ -1,80 +1,9 @@
-"""Chargement des modèles et tokenizers.
-
-Le module expose MODEL_CONFIGS et `load_model` qui renvoie (tokenizer, model, model_type, device).
-
-Notes pédagogiques dans les commentaires :
-- modèles causals (ex: GPT-2) génèrent la suite d'un texte.
-- modèles seq2seq (ex: Flan-T5) transforment une entrée en sortie et sont souvent meilleurs
-  pour suivre des consignes explicites.
-"""
-
-from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSeq2SeqLM
-import torch
-
-
-MODEL_CONFIGS = {
-    "distilgpt2": {
-        "name": "distilgpt2",
-        "type": "causal",
-        "description": "Version allégée de GPT-2, rapide mais moins précise sur les consignes.",
-        "advantages": "Rapide, petite taille",
-        "limits": "Moins bon pour suivre des instructions détaillées"
-    },
-    "gpt2": {
-        "name": "gpt2",
-        "type": "causal",
-        "description": "GPT-2 standard, bonne génération mais pas optimisée pour les consignes.",
-        "advantages": "Génération fluide",
-        "limits": "Peut ignorer les consignes de format"
-    },
-    "google/flan-t5-small": {
-        "name": "google/flan-t5-small",
-        "type": "seq2seq",
-        "description": "Modèle seq2seq entraîné pour suivre des instructions (instruction tuning).",
-        "advantages": "Adapté aux consignes, léger",
-        "limits": "Limité en longueur de génération"
-    },
-    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
-        "name": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-        "type": "causal",
-        "description": "Petit modèle Llama orienté chat (peut être lourd selon la machine).",
-        "advantages": "Qualité de dialogue potentiellement bonne",
-        "limits": "Peut être trop lourd pour certaines machines"
-    }
-}
-
-
-def load_model(model_name: str):
-    """Load tokenizer and model for a given model name.
-
-    Returns (tokenizer, model, model_type, device) or raises an exception.
-    """
-    if model_name not in MODEL_CONFIGS:
-        raise ValueError(f"Model {model_name} is not in MODEL_CONFIGS")
-
-    cfg = MODEL_CONFIGS[model_name]
-    model_type = cfg.get("type", "causal")
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    try:
-        tokenizer = AutoTokenizer.from_pretrained(model_name)
-        if model_type == "seq2seq":
-            model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
-        else:
-            model = AutoModelForCausalLM.from_pretrained(model_name)
-        model.to(device)
-        return tokenizer, model, model_type, device
-    except Exception as e:
-        # Remonter l'erreur pour que l'appelant puisse la consigner et continuer
-        raise RuntimeError(f"Failed to load model {model_name}: {e}")
-from __future__ import annotations
-
 from functools import lru_cache
 from typing import Any
 
 import torch
 from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
+
 
 MODEL_CONFIGS: dict[str, dict[str, Any]] = {
     "distilgpt2": {
@@ -150,3 +79,4 @@ def load_model(model_name: str):
         return _load_model_from_hub(model_name)
     except Exception as exc:  # pragma: no cover - the user needs a graceful runtime fallback
         raise RuntimeError(f"Impossible de charger le modèle {model_name}: {exc}") from exc
+

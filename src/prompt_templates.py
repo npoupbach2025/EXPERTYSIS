@@ -1,46 +1,25 @@
 """Prompt templates adaptés aux tâches demandées.
 
-Cette petite couche permet d'uniformiser les instructions envoyées aux modèles
-selon le type de tâche (Q&A, cybersécurité, reformulation, génération, complétion).
+Cette couche prépare une instruction claire envoyée aux modèles en fonction
+du type de tâche demandé par l'utilisateur.
 """
 
 TEMPLATES = {
-    "question_answering": "Réponds clairement à la question suivante pour un client Expertisys : {user_prompt}",
-    "cybersecurity": "Donne une réponse courte, claire et prudente sur la cybersécurité : {user_prompt}",
-    "rewriting": "Réécris le texte suivant dans un style professionnel : {user_prompt}",
-    "generation": "Génère un court texte professionnel sur le sujet suivant : {user_prompt}",
-    "completion": "Complète l’idée suivante de manière claire et utile : {user_prompt}",
+    "question_answering": "Réponds uniquement en français, de manière professionnelle et précise. Structure ta réponse : 1) Bref résumé 2) Étapes claires 3) Conseils pratiques. Question : {user_prompt}",
+    "cybersecurity": "Réponds uniquement en français, de manière concise et prudente, en privilégiant la sécurité et les bonnes pratiques. Structure : (résumé / risques / actions recommandées). Demande : {user_prompt}",
+    "rewriting": "Réécris uniquement en français dans un style professionnel, clair et concis : {user_prompt}",
+    "generation": "Génère uniquement en français un court texte professionnel et bien structuré sur : {user_prompt}",
+    "completion": "Complète uniquement en français l’idée suivante de manière claire, utile et actionnable : {user_prompt}",
+    "rgpd": "Réponds uniquement en français en donnant des conseils conformes au RGPD et bonnes pratiques de protection des données : {user_prompt}",
+    "support_tech": "Réponds uniquement en français, fournis des étapes de diagnostic claires, les informations à collecter et les actions à effectuer pour le support technique : {user_prompt}",
 }
 
 
 def build_prompt(task_type: str, user_prompt: str) -> str:
-    """Build a prompt according to the task type.
+    """Return a formatted prompt for the given task type.
 
-    If the task type is unknown, use a simple default instruction.
+    If the task type is unknown, a generic fallback instruction is used.
     """
-    template = TEMPLATES.get(task_type)
-    if template is None:
-        template = "Réponds de manière claire et concise : {user_prompt}"
-    return template.format(user_prompt=user_prompt)
-from __future__ import annotations
-
-
-def build_prompt(task_type: str, user_prompt: str) -> str:
-    """Adapt the prompt to the requested task.
-
-    This part prepares the prompt according to what the user expects. The goal is
-    not to overcomplicate things, but to give the model a clear and consistent instruction.
-    """
-    templates = {
-        "question_answering": "Réponds clairement à la question suivante pour un client Expertisys : {user_prompt}",
-        "cybersecurity": "Donne une réponse courte, claire et prudente sur la cybersécurité : {user_prompt}",
-        "rewriting": "Réécris le texte suivant dans un style professionnel : {user_prompt}",
-        "generation": "Génère un court texte professionnel sur le sujet suivant : {user_prompt}",
-        "completion": "Complète l’idée suivante de manière claire et utile : {user_prompt}",
-    }
-
-    template = templates.get(
-        task_type,
-        "Réponds de façon claire et utile à la demande suivante : {user_prompt}",
-    )
+    default = "Réponds uniquement en français, de manière claire et utile : {user_prompt}"
+    template = TEMPLATES.get(task_type, default)
     return template.format(user_prompt=user_prompt.strip())
