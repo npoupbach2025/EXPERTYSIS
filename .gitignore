@@ -14,3 +14,9 @@ venv/
 /data/*.bin
 *.bin
 *.pt
+
+# Frontend / Docker runtime
+frontend/node_modules/
+frontend/dist/
+runtime/
+*.log

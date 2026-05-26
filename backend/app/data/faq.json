@@ -1,0 +1,75 @@
+[
+  {
+    "id": "faq-password-reset",
+    "title": "Réinitialisation du mot de passe",
+    "task": "question_answering",
+    "question": "Comment réinitialiser mon mot de passe Expertisys ?",
+    "answer": "Vous pouvez utiliser le lien Mot de passe oublié sur la page de connexion, puis suivre les étapes envoyées par email. Si le problème persiste, contactez le support Expertisys afin de vérifier votre identité et relancer une réinitialisation sécurisée.",
+    "keywords": ["mot de passe", "réinitialiser", "connexion", "support"],
+    "tags": ["faq", "compte"]
+  },
+  {
+    "id": "faq-login",
+    "title": "Problème de connexion",
+    "task": "support",
+    "question": "Que faire si je n'arrive pas à me connecter à mon espace client ?",
+    "answer": "Vérifiez votre identifiant, votre mot de passe, l'état de votre connexion internet et essayez depuis un autre navigateur. Si le problème continue, contactez le support Expertisys avec le message d'erreur et l'heure de votre tentative.",
+    "keywords": ["connexion", "identifiant", "navigateur", "cache", "support"],
+    "tags": ["support", "compte"]
+  },
+  {
+    "id": "faq-contact-support",
+    "title": "Contacter le support",
+    "task": "support",
+    "question": "Comment contacter le support Expertisys ?",
+    "answer": "Le support Expertisys peut être contacté via le formulaire d'assistance de l'espace client, par email ou par téléphone selon votre contrat. Décrivez le contexte, l'impact, les étapes déjà testées et joignez une capture si elle est utile.",
+    "keywords": ["support", "email", "téléphone", "formulaire", "assistance"],
+    "tags": ["support", "orientation"]
+  },
+  {
+    "id": "faq-routing",
+    "title": "Orientation vers le bon service",
+    "task": "support",
+    "question": "Quels services Expertisys peut-il orienter mes demandes ?",
+    "answer": "Expertisys peut orienter les demandes vers le support technique, la cybersécurité, la facturation ou l'accompagnement client selon la nature de la question. Les incidents sensibles doivent être transmis à un humain.",
+    "keywords": ["support technique", "cybersécurité", "facturation", "client", "service"],
+    "tags": ["support", "orientation"]
+  },
+  {
+    "id": "faq-phishing",
+    "title": "Reconnaître un email de phishing",
+    "task": "cybersecurity",
+    "question": "Comment reconnaître un email de phishing ?",
+    "answer": "Vérifiez l'expéditeur réel, les liens, les fautes, le ton urgent et les pièces jointes. Ne communiquez jamais vos identifiants depuis un lien reçu par email et signalez le message au support ou à l'équipe sécurité.",
+    "keywords": ["phishing", "email", "expéditeur", "liens", "identifiants"],
+    "tags": ["cybersécurité", "phishing"]
+  },
+  {
+    "id": "faq-mfa",
+    "title": "Double authentification",
+    "task": "cybersecurity",
+    "question": "Pourquoi activer la double authentification ?",
+    "answer": "La double authentification ajoute une couche de protection. Même si un mot de passe est compromis, l'accès reste plus difficile pour une personne non autorisée.",
+    "keywords": ["double authentification", "mfa", "protection", "accès"],
+    "tags": ["cybersécurité", "accès"]
+  },
+  {
+    "id": "faq-workstation-security",
+    "title": "Sécuriser un poste de travail",
+    "task": "cybersecurity",
+    "question": "Comment sécuriser un poste de travail ?",
+    "answer": "Verrouillez votre session, appliquez les mises à jour, installez les correctifs de sécurité, évitez les clés USB inconnues et signalez toute activité inhabituelle.",
+    "keywords": ["poste", "verrouiller", "mises à jour", "correctifs", "usb"],
+    "tags": ["cybersécurité", "poste"]
+  },
+  {
+    "id": "faq-sensitive-file",
+    "title": "Partager un document sensible",
+    "task": "cybersecurity",
+    "question": "Que faut-il faire avant d'envoyer un fichier sensible ?",
+    "answer": "Vérifiez le destinataire, limitez le contenu au strict nécessaire, chiffrez le fichier si besoin et utilisez uniquement un canal autorisé par Expertisys.",
+    "keywords": ["fichier sensible", "destinataire", "chiffrer", "canal autorisé"],
+    "tags": ["cybersécurité", "données"]
+  }
+]
+

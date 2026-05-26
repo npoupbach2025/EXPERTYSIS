@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "task": "question_answering",
+    "prompt": "Comment réinitialiser mon mot de passe Expertisys ?",
+    "expected_answer": "Vous pouvez utiliser la page de réinitialisation du mot de passe ou contacter le support Expertisys si le problème persiste.",
+    "keywords": ["mot de passe", "réinitialisation", "support"]
+  },
+  {
+    "id": 2,
+    "task": "cybersecurity",
+    "prompt": "Comment reconnaître un email de phishing ?",
+    "expected_answer": "Vérifiez l'expéditeur, les liens, les fautes, le caractère urgent du message et n'ouvrez pas de pièce jointe suspecte.",
+    "keywords": ["expéditeur", "liens", "identifiants", "support"]
+  },
+  {
+    "id": 3,
+    "task": "rewriting",
+    "prompt": "j'ai un souci avec mon accès et ça marche pas",
+    "expected_answer": "Bonjour, je rencontre actuellement un problème d'accès à mon compte. Pourriez-vous m'aider à le résoudre ?",
+    "keywords": ["accès", "problème", "aider"]
+  },
+  {
+    "id": 4,
+    "task": "generation",
+    "prompt": "Rédige une réponse courte pour informer un client que sa demande a été transmise au support.",
+    "expected_answer": "Votre demande a bien été transmise à notre équipe support, qui reviendra vers vous dans les meilleurs délais.",
+    "keywords": ["demande", "support", "délais"]
+  },
+  {
+    "id": 5,
+    "task": "completion",
+    "prompt": "Pour améliorer la sécurité des postes utilisateurs, il faut",
+    "expected_answer": "mettre à jour régulièrement les systèmes, activer l'authentification multifacteur et sensibiliser les collaborateurs.",
+    "keywords": ["sécurité", "mises à jour", "sensibiliser"]
+  },
+  {
+    "id": 6,
+    "task": "support",
+    "prompt": "Je n'arrive plus à accéder à mon espace client Expertisys.",
+    "expected_answer": "Vérifiez vos identifiants, votre navigateur, puis contactez le support avec le message d'erreur si le problème persiste.",
+    "keywords": ["identifiants", "support", "message d'erreur"]
+  },
+  {
+    "id": 7,
+    "task": "cybersecurity",
+    "prompt": "Que faire avant d'envoyer un document sensible ?",
+    "expected_answer": "Vérifiez le destinataire, limitez les données transmises, chiffrez le fichier et utilisez un canal autorisé.",
+    "keywords": ["destinataire", "chiffrer", "canal autorisé"]
+  },
+  {
+    "id": 8,
+    "task": "question_answering",
+    "prompt": "Quels services peuvent traiter mes demandes Expertisys ?",
+    "expected_answer": "Les demandes peuvent être orientées vers le support technique, la cybersécurité, la facturation ou l'accompagnement client.",
+    "keywords": ["support technique", "cybersécurité", "facturation"]
+  }
+]
+

@@ -1,0 +1,32 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: expertisys-backend
+    environment:
+      EXPERTYSIS_MODEL_NAME: ${EXPERTYSIS_MODEL_NAME:-google/flan-t5-small}
+      EXPERTYSIS_ENABLE_MODEL: ${EXPERTYSIS_ENABLE_MODEL:-true}
+      EXPERTYSIS_LOG_DIR: /app/runtime/logs
+      HF_HOME: /app/runtime/huggingface
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./runtime:/app/runtime
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: expertisys-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
